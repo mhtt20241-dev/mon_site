@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CASINO - MHLGCY Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <link rel="icon" href="20260124_200522676_iOS.jpg" type="image/png">
+    <style>
+        /* Casino Specific Styles */
+        .casino-hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(20, 10, 40, 0.9)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="p" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="2" fill="%23" opacity="0.1"/></pattern></defs><rect width="1200" height="600" fill="url(%23p)"/></svg>');
+            background-size: cover;
+            text-align: center;
+            padding: 40px 20px;
+            overflow: hidden;
+        }
+
+        .casino-hero::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1), transparent);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .casino-hero::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.1), transparent);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+            right: 10%;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        .casino-hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .casino-title {
+            font-size: 72px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            animation: glowText 2s ease-in-out infinite;
+        }
+
+        @keyframes glowText {
+            0%, 100% { text-shadow: 0 0 10px rgba(255, 215, 0, 0.3); }
+            50% { text-shadow: 0 0 30px rgba(255, 215, 0, 0.6), 0 0 50px rgba(0, 212, 255, 0.4); }
+        }
+
+        .casino-subtitle {
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        .casino-btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .casino-btn {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            border: none;
+            color: #000;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+        }
+
+        .casino-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.6), 0 0 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .casino-btn-secondary {
+            padding: 15px 40px;
+            background: transparent;
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .casino-btn-secondary:hover {
+            background: rgba(255, 215, 0, 0.1);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Casino Games Grid */
+        .casino-games-section {
+            padding: 100px 40px;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(20, 10, 40, 0.8));
+            min-height: 100vh;
+        }
+
+        .casino-games-title {
+            text-align: center;
+            font-size: 48px;
+            font-weight: 900;
+            color: #ffd700;
+            margin-bottom: 60px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .casino-games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .casino-game-card {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(0, 212, 255, 0.1));
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .casino-game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .casino-game-card:hover {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(0, 212, 255, 0.15));
+            border-color: #ffd700;
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(255, 215, 0, 0.2), 0 0 30px rgba(0, 212, 255, 0.1);
+        }
+
+        .casino-game-card:hover::before {
+            left: 100%;
+        }
+
+        .casino-game-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+            animation: bounceIcon 2s ease-in-out infinite;
+        }
+
+        @keyframes bounceIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .casino-game-card:hover .casino-game-icon {
+            animation-duration: 0.6s;
+        }
+
+        .casino-game-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffd700;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .casino-game-desc {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 13px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .casino-game-btn {
+            padding: 10px 25px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            border: none;
+            color: #000;
+            font-weight: 700;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            width: 100%;
+        }
+
+        .casino-game-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Stats Section */
+        .casino-stats {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(20, 10, 40, 0.9));
+            padding: 80px 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            text-align: center;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            background: rgba(255, 215, 0, 0.05);
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 900;
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Modal Casino */
+        .casino-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            animation: fadeInBackdrop 0.5s ease;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .casino-modal.active {
+            display: flex;
+        }
+
+        .casino-modal-content {
+            position: relative;
+            background: linear-gradient(135deg, rgba(13, 23, 45, 0.95), rgba(13, 37, 75, 0.95));
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 600px;
+            width: 90%;
+            animation: slideInScale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 215, 0, 0.2);
+            text-align: center;
+        }
+
+        /* Roulette Styles */
+        .roulette-container {
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+            overflow: hidden;
+            max-width: 100%;
+        }
+
+        .roulette-wheel-section {
+            flex: 1;
+            min-width: 320px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .roulette-balance {
+            font-size: 20px;
+            color: #ffd700;
+            font-weight: 900;
+            margin-bottom: 25px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 237, 78, 0.1));
+            padding: 15px 30px;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            min-width: 250px;
+        }
+
+        .roulette-wheel {
+            width: 350px;
+            height: 350px;
+            position: relative;
+            margin-bottom: 25px;
+            filter: drop-shadow(0 0 40px rgba(255, 215, 0, 0.3));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .roulette-canvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.4), 
+                        inset 0 0 30px rgba(0, 0, 0, 0.6),
+                        0 20px 60px rgba(0, 0, 0, 0.7);
+            border: 3px solid #ffd700;
+            transition: transform 0.02s linear;
+            display: block;
+        }
+
+        .roulette-pointer {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 30px solid #ffd700;
+            z-index: 10;
+            filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.8)) drop-shadow(0 3px 5px rgba(0, 0, 0, 0.5));
+        }
+
+        #winningNumber {
+            font-size: 18px;
+            color: #00ff88;
+            font-weight: 700;
+            margin-top: 15px;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            min-height: 25px;
+        }
+
+        .roulette-controls {
+            flex: 1;
+            min-width: 320px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.08), rgba(255, 237, 78, 0.05));
+            padding: 35px;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 215, 0, 0.25);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 215, 0, 0.1);
+        }
+
+        .control-section {
+            margin-bottom: 30px;
+        }
+
+        .control-section h3 {
+            color: #ffd700;
+            font-size: 13px;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 900;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+        }
+
+        .bet-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .bet-btn {
+            padding: 11px 8px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.08), rgba(255, 237, 78, 0.03));
+            border: 2px solid rgba(255, 215, 0, 0.25);
+            color: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 12px;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bet-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .bet-btn:hover::before {
+            left: 100%;
+        }
+
+        .bet-btn:hover {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 237, 78, 0.1));
+            border-color: rgba(255, 215, 0, 0.5);
+            color: #ffd700;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.15);
+        }
+
+        .bet-btn.active {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #000;
+            border-color: #ffd700;
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.35);
+            transform: scale(1.05);
+        }
+
+        .bet-amount-input {
+            width: 100%;
+            padding: 13px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            border-radius: 10px;
+            font-size: 14px;
+            margin-bottom: 18px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .bet-amount-input:focus {
+            outline: none;
+            border-color: #ffd700;
+            background: rgba(255, 215, 0, 0.08);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.25);
+        }
+
+        .bet-amount-input::placeholder {
+            color: rgba(255, 215, 0, 0.4);
+        }
+
+        .quick-bets {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .quick-bet {
+            padding: 10px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.05), rgba(255, 237, 78, 0.02));
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            color: rgba(255, 255, 255, 0.7);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .quick-bet:hover {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.12), rgba(255, 237, 78, 0.08));
+            color: #ffd700;
+            border-color: rgba(255, 215, 0, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.1);
+        }
+
+        .spin-button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            border: none;
+            color: #000;
+            font-weight: 900;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .spin-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .spin-button:hover::before {
+            left: 100%;
+        }
+
+        .spin-button:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 215, 0, 0.5);
+        }
+
+        .spin-button:active:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        .spin-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .roulette-result {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 237, 78, 0.05));
+            border: 2px solid rgba(255, 215, 0, 0.4);
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+            display: none;
+            text-align: center;
+            animation: slideInScale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.15);
+        }
+
+        .roulette-result.show {
+            display: block;
+        }
+
+        .result-title {
+            color: #ffd700;
+            font-size: 16px;
+            font-weight: 900;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .result-number {
+            font-size: 52px;
+            font-weight: 900;
+            margin: 18px 0;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+        }
+
+        .result-message {
+            font-size: 14px;
+            margin-top: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .result-win {
+            color: #00ff88;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .result-lose {
+            color: #ff5555;
+            text-shadow: 0 0 10px rgba(255, 85, 85, 0.5);
+        }
+
+        @keyframes slideInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .roulette-container {
+                gap: 30px;
+            }
+
+            .roulette-wheel {
+                width: 280px;
+                height: 280px;
+            }
+
+            .roulette-controls {
+                width: 100%;
+                padding: 25px;
+            }
+
+            .bet-buttons {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .quick-bets {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-effect"></div>
+
+    <header class="navbar">
+        <a href="mon-premier-site.html" class="logo">MHLGCY <span>/ MHL</span></a>
+        <nav class="nav-links">
+            <a href="mon-premier-site.html" class="nav-text" data-en="HOME" data-fr="ACCUEIL">ACCUEIL</a>
+            <a href="News.html" class="nav-text" data-en="NEWS" data-fr="ACTUALITÉS">ACTUALITÉS</a>
+            <a href="mes_projets.html" class="nav-text" data-en="PROJECTS" data-fr="PROJETS">PROJETS</a>
+            <a href="services.html" class="nav-text" data-en="SERVICES" data-fr="NOS SERVICES">NOS SERVICES</a>
+            <a href="casino.html" class="nav-text" data-en="CASINO" data-fr="CASINO">CASINO</a>
+        </nav>
+        <div class="language-selector" id="languageSelector">
+            <span class="lang-text">EN</span>
+        </div>
+        <div class="options-button" id="optionsButton">⚙️</div>
+        <div class="burger-menu" id="burgerMenu">
+            <span></span>
+            <span></span>
+        </div>
+        <nav class="mobile-menu" id="mobileMenu">
+            <a href="mon-premier-site.html" class="nav-text" data-en="HOME" data-fr="ACCUEIL">ACCUEIL</a>
+            <a href="News.html" class="nav-text" data-en="NEWS" data-fr="ACTUALITÉS">ACTUALITÉS</a>
+            <a href="mes_projets.html" class="nav-text" data-en="PROJECTS" data-fr="PROJETS">PROJETS</a>
+            <a href="services.html" class="nav-text" data-en="SERVICES" data-fr="NOS SERVICES">NOS SERVICES</a>
+            <a href="casino.html" class="nav-text" data-en="CASINO" data-fr="CASINO">CASINO</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="casino-hero">
+        <div class="casino-hero-content">
+            <h1 class="casino-title">🎰 CASINO 🎰</h1>
+            <p class="casino-subtitle">BIENVENUE DANS L'ARÈNE FINALE</p>
+            <div class="casino-btn-group">
+                <button class="casino-btn" onclick="scrollToGames()">JOUER MAINTENANT</button>
+                <button class="casino-btn-secondary" onclick="alert('Bonus de bienvenue: 1000 CHF pour les nouveaux joueurs!')">BONUS +1000 CHF</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Section -->
+    <section class="casino-games-section">
+        <h2 class="casino-games-title">🎮 NOS JEUX 🎮</h2>
+        <div class="casino-games-grid" id="gamesGrid">
+            <!-- Games will be generated here -->
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="casino-stats">
+        <div class="stat-item">
+            <div class="stat-number">50K+</div>
+            <div class="stat-label">Joueurs Actifs</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">100M+</div>
+            <div class="stat-label">Mise Totale</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Support Client</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">99.9%</div>
+            <div class="stat-label">Taux de Satisfaction</div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="mon-premier-site.html">ACCUEIL</a>
+                <a href="mes_contacts.html">CONTACTS</a>
+                <a href="News.html">ACTUALITÉS</a>
+                <a href="casino.html">CASINO</a>
+            </div>
+            <div class="footer-legal">
+                <a href="#">MENTIONS LÉGALES</a> / 
+                <a href="#">CONDITIONS D'UTILISATION</a> / 
+                <a href="mes_contacts.html">CONTACT</a>
+            </div>
+        </div>
+        <div class="social-links">
+            <a href="https://www.instagram.com/mart1.94/">INSTAGRAM</a> / 
+            <a href="#">TWITTER</a> / 
+            <a href="#">TWITCH</a>
+        </div>
+        <div class="copyright">© 2026 TOUS DROITS RÉSERVÉS</div>
+    </footer>
+
+    <!-- Modal Options/Paramètres -->
+    <div class="options-modal" id="optionsModal">
+        <div class="options-modal-content">
+            <button class="options-close" id="optionsClose">✕</button>
+            <h2>PARAMÈTRES</h2>
+            
+            <div class="options-section">
+                <label class="option-item">
+                    <span>Mode Clair</span>
+                    <input type="checkbox" id="themeToggle">
+                    <span class="toggle-switch"></span>
+                </label>
+            </div>
+
+            <div class="options-section">
+                <label class="option-item">
+                    <span>Son</span>
+                    <input type="checkbox" id="soundToggle" checked>
+                    <span class="toggle-switch"></span>
+                </label>
+            </div>
+
+            <div class="options-section">
+                <label for="languageSelect">Langue</label>
+                <select id="languageSelect">
+                    <option value="fr">Français</option>
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                </select>
+            </div>
+
+            <div class="options-footer">
+                <p>© 2026 MHLGCY Studio</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Casino Game Modal -->
+    <div class="casino-modal" id="casinoGameModal">
+        <div class="casino-modal-content" style="max-width: 900px; padding: 50px;">
+            <button class="casino-modal-close" onclick="closeCasinoModal()">✕</button>
+            <h2 class="casino-modal-title" id="modalGameName" style="font-size: 42px; margin-bottom: 30px; text-shadow: 0 0 20px rgba(255, 215, 0, 0.4);">🎰 ROULETTE</h2>
+            
+            <div class="roulette-container" id="rouletteContainer" style="display: none;">
+                <!-- Roulette Wheel -->
+                <div class="roulette-wheel-section">
+                    <div class="roulette-balance">
+                        💰 Solde: <span id="balanceAmount">1000</span> CHF
+                    </div>
+                    <div class="roulette-wheel">
+                        <div class="roulette-pointer"></div>
+                        <canvas id="rouletteCanvas" class="roulette-canvas"></canvas>
+                    </div>
+                    <div id="winningNumber" style="color: #ffd700; font-size: 16px; font-weight: 700; margin-top: 15px; text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); text-transform: uppercase; letter-spacing: 1px; min-height: 25px;"></div>
+                </div>
+
+                <!-- Controls -->
+                <div class="roulette-controls">
+                    <div class="control-section">
+                        <h3>🎯 TYPE DE PARI</h3>
+                        <div class="bet-buttons">
+                            <button class="bet-btn active" onclick="selectBetType('number')">Numéro</button>
+                            <button class="bet-btn" onclick="selectBetType('color')">Couleur</button>
+                            <button class="bet-btn" onclick="selectBetType('even')">Pair/Impair</button>
+                            <button class="bet-btn" onclick="selectBetType('range')">Rang</button>
+                        </div>
+                    </div>
+
+                    <div class="control-section">
+                        <h3 id="betOptionTitle">📊 CHOISIR UN NUMÉRO</h3>
+                        <div id="betOptions" class="bet-buttons" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(50px, 1fr)); gap: 8px;"></div>
+                    </div>
+
+                    <div class="control-section">
+                        <h3>💵 MONTANT DU PARI</h3>
+                        <input type="number" id="betAmount" class="bet-amount-input" value="100" min="10" max="10000" placeholder="Entrez le montant">
+                        <div class="quick-bets">
+                            <button class="quick-bet" onclick="setBetAmount(50)">50 CHF</button>
+                            <button class="quick-bet" onclick="setBetAmount(100)">100 CHF</button>
+                            <button class="quick-bet" onclick="setBetAmount(500)">500 CHF</button>
+                            <button class="quick-bet" onclick="setBetAmount(1000)">1000 CHF</button>
+                            <button class="quick-bet" onclick="setBetAmount(5000)">5000 CHF</button>
+                            <button class="quick-bet" onclick="setBetAmount(10000)">10000 CHF</button>
+                        </div>
+                    </div>
+
+                    <button class="spin-button" id="spinBtn" onclick="spinRoulette()">🎰 TOURNER LA ROUE 🎰</button>
+
+                    <div id="rouletteResult" class="roulette-result">
+                        <div class="result-title" id="resultTitle"></div>
+                        <div id="resultNumber" style="font-size: 52px; font-weight: 900; margin: 18px 0; text-shadow: 0 0 15px rgba(255, 215, 0, 0.2);"></div>
+                        <div id="resultMessage" style="font-size: 14px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Default Modal Content -->
+            <div id="defaultModalContent" style="text-align: center;">
+                <div style="font-size: 80px; margin: 20px 0;">🎰</div>
+                <p class="casino-modal-desc" id="modalGameDesc" style="font-size: 16px; line-height: 1.8;">Bienvenue à la Roulette! Testez votre chance et remportez de gros gains!</p>
+                <button class="casino-modal-btn" onclick="startRoulette()" style="margin-top: 20px; max-width: 300px; margin-left: auto; margin-right: auto;">LANCER LA PARTIE</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+    <script>
+        // Casino Roulette Game
+        const rouletteNumbers = Array.from({length: 37}, (_, i) => i); // 0-36
+        const rouletteColors = {
+            0: '#2a2a2a',
+            red: ['1', '3', '5', '7', '9', '12', '14', '16', '18', '19', '21', '23', '25', '27', '30', '32', '34', '36'],
+            black: ['2', '4', '6', '8', '10', '11', '13', '15', '17', '20', '22', '24', '26', '28', '29', '31', '33', '35']
+        };
+
+        let gameState = {
+            balance: 1000,
+            currentBet: null,
+            currentBetAmount: 100,
+            betType: 'number',
+            isSpinning: false
+        };
+
+        // Draw Roulette Wheel
+        function drawRoulette() {
+            const canvas = document.getElementById('rouletteCanvas');
+            const ctx = canvas.getContext('2d');
+            const radius = canvas.width / 2;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw numbers
+            const sliceAngle = (2 * Math.PI) / 37;
+
+            for (let i = 0; i < 37; i++) {
+                const angle = (i * sliceAngle) - Math.PI / 2;
+                const nextAngle = angle + sliceAngle;
+
+                // Determine color
+                let color = '#2a2a2a';
+                if (rouletteColors.red.includes(String(i))) {
+                    color = '#dd3333';
+                } else if (rouletteColors.black.includes(String(i))) {
+                    color = '#222222';
+                }
+
+                // Draw slice
+                ctx.beginPath();
+                ctx.moveTo(radius, radius);
+                ctx.arc(radius, radius, radius - 10, angle, nextAngle);
+                ctx.closePath();
+                ctx.fillStyle = color;
+                ctx.fill();
+                ctx.strokeStyle = '#ffd700';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // Draw number
+                const textAngle = angle + sliceAngle / 2;
+                const x = radius + (radius - 30) * Math.cos(textAngle);
+                const y = radius + (radius - 30) * Math.sin(textAngle);
+
+                ctx.fillStyle = '#ffd700';
+                ctx.font = 'bold 14px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(i, x, y);
+            }
+        }
+
+        // Select Bet Type
+        function selectBetType(type) {
+            gameState.betType = type;
+            document.querySelectorAll('.bet-btn').forEach((btn, idx) => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            updateBetOptions();
+        }
+
+        // Update Bet Options
+        function updateBetOptions() {
+            const container = document.getElementById('betOptions');
+            const title = document.getElementById('betOptionTitle');
+
+            container.innerHTML = '';
+
+            if (gameState.betType === 'number') {
+                title.textContent = 'Choisir un Numéro';
+                for (let i = 0; i < 37; i++) {
+                    const btn = document.createElement('button');
+                    btn.className = 'bet-btn';
+                    btn.textContent = i;
+                    btn.onclick = () => selectBet(i);
+                    container.appendChild(btn);
+                }
+            } else if (gameState.betType === 'color') {
+                title.textContent = 'Choisir une Couleur';
+                const redBtn = document.createElement('button');
+                redBtn.className = 'bet-btn';
+                redBtn.textContent = '🔴 Rouge';
+                redBtn.onclick = () => selectBet('red');
+                container.appendChild(redBtn);
+
+                const blackBtn = document.createElement('button');
+                blackBtn.className = 'bet-btn';
+                blackBtn.textContent = '⚫ Noir';
+                blackBtn.onclick = () => selectBet('black');
+                container.appendChild(blackBtn);
+            } else if (gameState.betType === 'even') {
+                title.textContent = 'Pair ou Impair';
+                const evenBtn = document.createElement('button');
+                evenBtn.className = 'bet-btn';
+                evenBtn.textContent = 'Pair';
+                evenBtn.onclick = () => selectBet('even');
+                container.appendChild(evenBtn);
+
+                const oddBtn = document.createElement('button');
+                oddBtn.className = 'bet-btn';
+                oddBtn.textContent = 'Impair';
+                oddBtn.onclick = () => selectBet('odd');
+                container.appendChild(oddBtn);
+            } else if (gameState.betType === 'range') {
+                title.textContent = 'Choisir un Rang';
+                const ranges = ['1-12', '13-24', '25-36'];
+                ranges.forEach(range => {
+                    const btn = document.createElement('button');
+                    btn.className = 'bet-btn';
+                    btn.textContent = range;
+                    btn.onclick = () => selectBet(range);
+                    container.appendChild(btn);
+                });
+            }
+        }
+
+        // Select Bet
+        function selectBet(bet) {
+            gameState.currentBet = bet;
+            document.querySelectorAll('#betOptions .bet-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Set Bet Amount
+        function setBetAmount(amount) {
+            if (amount <= gameState.balance) {
+                document.getElementById('betAmount').value = amount;
+                gameState.currentBetAmount = amount;
+            } else {
+                alert('Solde insuffisant!');
+            }
+        }
+
+        // Spin Roulette
+        function spinRoulette() {
+            if (!gameState.currentBet) {
+                alert('Veuillez choisir un pari!');
+                return;
+            }
+
+            if (gameState.currentBetAmount > gameState.balance) {
+                alert('Solde insuffisant!');
+                return;
+            }
+
+            if (gameState.isSpinning) return;
+
+            gameState.isSpinning = true;
+            document.getElementById('spinBtn').disabled = true;
+
+            const canvas = document.getElementById('rouletteCanvas');
+            let rotation = 0;
+            let spinSpeed = 20;
+            const winningNumber = Math.floor(Math.random() * 37);
+            const targetRotation = (winningNumber * (360 / 37)) + 360 * 5;
+
+            // Ensure canvas has proper transform origin
+            canvas.style.transformOrigin = 'center center';
+            canvas.style.transform = `rotate(0deg)`;
+
+            const spin = setInterval(() => {
+                rotation += spinSpeed;
+                spinSpeed *= 0.98;
+
+                canvas.style.transform = `rotate(${rotation}deg)`;
+
+                if (rotation >= targetRotation) {
+                    rotation = targetRotation % 360;
+                    canvas.style.transform = `rotate(${rotation}deg)`;
+                    clearInterval(spin);
+
+                    setTimeout(() => {
+                        showResult(winningNumber);
+                        gameState.isSpinning = false;
+                        document.getElementById('spinBtn').disabled = false;
+                    }, 500);
+                }
+            }, 20);
+        }
+
+        // Show Result
+        function showResult(number) {
+            document.getElementById('winningNumber').textContent = `Numéro gagnant: ${number}`;
+            
+            let won = false;
+            let winAmount = 0;
+
+            if (gameState.betType === 'number' && gameState.currentBet == number) {
+                won = true;
+                winAmount = gameState.currentBetAmount * 36;
+            } else if (gameState.betType === 'color') {
+                const isRed = rouletteColors.red.includes(String(number));
+                const isBlack = rouletteColors.black.includes(String(number));
+                if ((gameState.currentBet === 'red' && isRed) || (gameState.currentBet === 'black' && isBlack)) {
+                    won = true;
+                    winAmount = gameState.currentBetAmount * 2;
+                }
+            } else if (gameState.betType === 'even') {
+                if ((gameState.currentBet === 'even' && number % 2 === 0) || (gameState.currentBet === 'odd' && number % 2 === 1)) {
+                    won = true;
+                    winAmount = gameState.currentBetAmount * 2;
+                }
+            } else if (gameState.betType === 'range') {
+                const ranges = {
+                    '1-12': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+                    '13-24': [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24],
+                    '25-36': [25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]
+                };
+                if (ranges[gameState.currentBet] && ranges[gameState.currentBet].includes(number)) {
+                    won = true;
+                    winAmount = gameState.currentBetAmount * 3;
+                }
+            }
+
+            if (won) {
+                gameState.balance += winAmount;
+                document.getElementById('resultTitle').textContent = '🎉 GAGNÉ! 🎉';
+                document.getElementById('resultNumber').textContent = `+${winAmount} CHF`;
+                document.getElementById('resultNumber').style.color = '#00ff88';
+                document.getElementById('resultMessage').innerHTML = `<span style="color: #00ff88;">Vous avez remporté ${winAmount} CHF!</span>`;
+            } else {
+                gameState.balance -= gameState.currentBetAmount;
+                document.getElementById('resultTitle').textContent = '❌ PERDU ❌';
+                document.getElementById('resultNumber').textContent = `-${gameState.currentBetAmount} CHF`;
+                document.getElementById('resultNumber').style.color = '#ff4444';
+                document.getElementById('resultMessage').innerHTML = `<span style="color: #ff4444;">Vous avez perdu ${gameState.currentBetAmount} CHF...</span>`;
+            }
+
+            document.getElementById('balanceAmount').textContent = gameState.balance;
+            document.getElementById('rouletteResult').classList.add('show');
+        }
+
+        // Start Roulette
+        function startRoulette() {
+            document.getElementById('defaultModalContent').style.display = 'none';
+            document.getElementById('rouletteContainer').style.display = 'flex';
+            drawRoulette();
+            updateBetOptions();
+            selectBet(0);
+        }
+
+        // Open Casino Modal
+        let currentGameIndex = 0;
+        const casinoGames = [
+            {
+                icon: '🎰',
+                name: 'Roulette',
+                desc: 'La classique du casino! Pariez sur votre numéro chanceux et remportez de gros gains.'
+            },
+            {
+                icon: '🃏',
+                name: 'BlackJack',
+                desc: 'Battez le croupier en approchant 21. La main la plus proche gagne!'
+            },
+            {
+                icon: '🎲',
+                name: 'Craps',
+                desc: 'Lancez les dés et tentez votre chance. Des mises hautes pour des gains spectaculaires.'
+            },
+            {
+                icon: '💎',
+                name: 'Lucky Diamonds',
+                desc: 'Alignez les diamants pour remporter des jackpots extraordinaires. Volatilité haute!'
+            },
+            {
+                icon: '🍊',
+                name: 'Fruit Bonanza',
+                desc: 'Un classique des machines à sous. Combinez les fruits pour les bonus.'
+            },
+            {
+                icon: '👑',
+                name: 'Royal Flush',
+                desc: 'Le poker du casino! Constituez la meilleure main de poker possible.'
+            },
+            {
+                icon: '🌟',
+                name: 'Starburst',
+                desc: 'Explosions de couleurs et multiplicateurs! RTP de 96.4% pour plus de plaisir.'
+            },
+            {
+                icon: '🏆',
+                name: 'Mega Fortune',
+                desc: 'Le jeu des millionnaires! Jackpot progressif qui explose chaque jour.'
+            }
+        ];
+
+        function openCasinoModal(index) {
+            currentGameIndex = index;
+            const game = casinoGames[index];
+            document.getElementById('modalGameName').textContent = game.icon + ' ' + game.name;
+            document.getElementById('modalGameDesc').textContent = game.desc;
+            document.getElementById('casinoGameModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Reset form for new game
+            document.getElementById('defaultModalContent').style.display = 'block';
+            document.getElementById('rouletteContainer').style.display = 'none';
+            document.getElementById('rouletteResult').classList.remove('show');
+            gameState.balance = 1000;
+            document.getElementById('balanceAmount').textContent = gameState.balance;
+        }
+
+        // Close Casino Modal
+        function closeCasinoModal() {
+            document.getElementById('casinoGameModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Scroll to games
+        function scrollToGames() {
+            document.querySelector('.casino-games-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Close modal on Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeCasinoModal();
+            }
+        });
+
+        // Close on backdrop click
+        document.getElementById('casinoGameModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeCasinoModal();
+            }
+        });
+
+        // Render Games Grid
+        function renderGames() {
+            const gamesGrid = document.getElementById('gamesGrid');
+            if (!gamesGrid) return;
+            
+            gamesGrid.innerHTML = casinoGames.map((game, index) => `
+                <div class="casino-game-card" onclick="openCasinoModal(${index})">
+                    <div class="casino-game-icon">${game.icon}</div>
+                    <div class="casino-game-name">${game.name}</div>
+                    <p class="casino-game-desc">${game.desc}</p>
+                    <button class="casino-game-btn">JOUER</button>
+                </div>
+            `).join('');
+        }
+
+        // Initialize
+        renderGames();
+    </script>
+</body>
+</html>

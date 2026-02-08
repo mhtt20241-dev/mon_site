@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONTACTS - MHLGCY studio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <style>
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .contact-form label {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus,
+        .contact-form select:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(0, 212, 255, 0.5);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .checkbox-group,
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .checkbox-item,
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-item input,
+        .radio-item input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #00d4ff;
+        }
+
+        .checkbox-item label,
+        .radio-item label {
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: none;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .form-section {
+            margin-top: 20px;
+        }
+
+        .form-section-title {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .submit-btn {
+            padding: 16px 40px;
+            background: transparent;
+            border: 2px solid #ffffff;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            background: #ffffff;
+            color: #0b0b0e;
+        }
+
+        @media (max-width: 768px) {
+            .contact-container {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-effect"></div>
+
+    <header class="navbar">
+        <a href="mon-premier-site.html" class="logo">MHLGCY <span>/ MHL</span></a>
+        <nav class="nav-links">
+            <a href="mon-premier-site.html" class="nav-text" data-en="HOME" data-fr="ACCUEIL">ACCUEIL</a>
+            <a href="News.html" class="nav-text" data-en="NEWS" data-fr="ACTUALITÉS">ACTUALITÉS</a>
+            <a href="mes_projets.html" class="nav-text" data-en="PROJECTS" data-fr="PROJETS">PROJETS</a>
+            <a href="services.html" class="nav-text" data-en="SERVICES" data-fr="NOS SERVICES">NOS SERVICES</a>
+            <a href="casino.html" class="nav-text" data-en="CASINO" data-fr="CASINO">CASINO</a>
+        </nav>
+        <div class="language-selector" id="languageSelector">
+            <span class="lang-text">EN</span>
+        </div>
+        <div class="options-button" id="optionsButton">⚙️</div>
+        <div class="burger-menu" id="burgerMenu">
+            <span></span>
+            <span></span>
+        </div>
+        <nav class="mobile-menu" id="mobileMenu">
+            <a href="mon-premier-site.html" class="nav-text" data-en="HOME" data-fr="ACCUEIL">ACCUEIL</a>
+            <a href="News.html" class="nav-text" data-en="NEWS" data-fr="ACTUALITÉS">ACTUALITÉS</a>
+            <a href="mes_projets.html" class="nav-text" data-en="PROJECTS" data-fr="PROJETS">PROJETS</a>
+            <a href="services.html" class="nav-text" data-en="SERVICES" data-fr="NOS SERVICES">NOS SERVICES</a>
+            <a href="casino.html" class="nav-text" data-en="CASINO" data-fr="CASINO">CASINO</a>
+        </nav>
+    </header>
+
+    <main class="hero">
+        <div class="contact-container">
+            <h1 style="text-align: center; margin-bottom: 50px;">CONTACTEZ-MOI</h1>
+            
+            <form class="contact-form" method="POST" action="#">
+                
+                <div class="form-group">
+                    <label for="firstname">Prénom *</label>
+                    <input type="text" id="firstname" name="firstname" required maxlength="32" placeholder="Votre prénom">
+                </div>
+
+                <div class="form-group">
+                    <label for="lastname">Nom *</label>
+                    <input type="text" id="lastname" name="lastname" required maxlength="32" placeholder="Votre nom">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required placeholder="votre@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Adresse *</label>
+                    <input type="text" id="address" name="address" required placeholder="Votre adresse">
+                </div>
+
+                <div class="form-group">
+                    <label for="city">Ville *</label>
+                    <input type="text" id="city" name="city" required placeholder="Votre ville">
+                </div>
+
+                <div class="form-group">
+                    <label for="postal">Code Postal *</label>
+                    <input type="text" id="postal" name="postal" required placeholder="Votre code postal">
+                </div>
+
+                <div class="form-section">
+                    <div class="form-section-title">Choix du projet</div>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="clash" name="projects" value="Clash Royale">
+                            <label for="clash">Clash Royale</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="game" name="projects" value="Mon Jeu">
+                            <label for="game">Mon Jeu</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="web" name="projects" value="Projets Web">
+                            <label for="web">Projets Web</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-section-title">Moyen de contact préféré</div>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="email-pref" name="contact-method" value="Email" checked>
+                            <label for="email-pref">Email</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="phone-pref" name="contact-method" value="Téléphone">
+                            <label for="phone-pref">Téléphone</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="discord-pref" name="contact-method" value="Discord">
+                            <label for="discord-pref">Discord</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" required placeholder="Votre message..."></textarea>
+                </div>
+
+                <div class="checkbox-item">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">J'accepte les conditions générales *</label>
+                </div>
+
+                <button type="submit" class="submit-btn">Envoyer</button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="mon-premier-site.html">ACCUEIL</a>
+                <a href="mes_contacts.html">CONTACTS</a>
+                <a href="News.html">ACTUALITÉS</a>
+                <a href="mes_projets.html">PROJETS</a>
+            </div>
+            <div class="footer-legal">
+                <a href="#">MENTIONS LÉGALES</a> / 
+                <a href="#">CONDITIONS D'UTILISATION</a> / 
+                <a href="mes_contacts.html">CONTACT</a>
+            </div>
+        </div>
+        <div class="social-links">
+            <a href="https://www.instagram.com/mart1.94/">INSTAGRAM</a> / 
+            <a href="#">TWITTER</a> / 
+            <a href="#">TWITCH</a>
+        </div>
+        <div class="copyright">© 2026 TOUS DROITS RÉSERVÉS</div>
+    </footer>
+
+    <script>
+        const burgerMenu = document.getElementById('burgerMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        burgerMenu.addEventListener('click', function() {
+            mobileMenu.classList.toggle('active');
+        });
+
+        const menuLinks = mobileMenu.querySelectorAll('a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        document.addEventListener('click', function(event) {
+            if (!burgerMenu.contains(event.target) && !mobileMenu.contains(event.target)) {
+                mobileMenu.classList.remove('active');
+            }
+        });
+    </script>
+
+</body>
+</html>

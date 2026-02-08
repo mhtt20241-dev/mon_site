@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACTUALITÉS - MHLGCY studio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <style>
+        .news-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        .news-wrapper {
+            display: flex;
+            gap: 60px;
+            align-items: flex-start;
+        }
+
+        .news-main {
+            flex: 1;
+        }
+
+        .news-sidebar {
+            width: 350px;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .esports-card {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            height: 100%;
+            position: sticky;
+            top: 100px;
+        }
+
+        .esports-card h2 {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+        }
+
+        .esports-card p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .esports-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .esports-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .esports-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(0, 212, 255, 0.5);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+        }
+
+        .esports-link.discord {
+            border-color: rgba(88, 101, 242, 0.5);
+        }
+
+        .esports-link.discord:hover {
+            background: rgba(88, 101, 242, 0.1);
+            border-color: rgba(88, 101, 242, 0.8);
+            box-shadow: 0 0 20px rgba(88, 101, 242, 0.2);
+        }
+
+        .esports-link.youtube {
+            border-color: rgba(255, 0, 0, 0.5);
+        }
+
+        .esports-link.youtube:hover {
+            background: rgba(255, 0, 0, 0.1);
+            border-color: rgba(255, 0, 0, 0.8);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.2);
+        }
+
+        .esports-live {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ff0000;
+            font-weight: 700;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .news-card {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .news-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(0, 212, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 212, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .news-date {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(0, 212, 255, 0.8);
+            font-weight: 600;
+        }
+
+        .news-title {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+            line-height: 1.3;
+        }
+
+        .news-description {
+            font-size: 14px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.6);
+            flex-grow: 1;
+        }
+
+        .news-link {
+            display: inline-block;
+            padding: 10px 20px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            width: fit-content;
+        }
+
+        .news-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #ffffff;
+        }
+
+        .no-news {
+            text-align: center;
+            padding: 80px 20px;
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .news-container {
+                padding: 40px 20px;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-effect"></div>
+
+    <header class="navbar">
+        <a href="mon-premier-site.html" class="logo">MHLGCY <span>/ MHL</span></a>
+        <nav class="nav-links">
+            <a href="mon-premier-site.html" class="nav-text" data-en="HOME" data-fr="ACCUEIL">ACCUEIL</a>
+            <a href="News.html" class="nav-text" data-en="NEWS" data-fr="ACTUALITÉS">ACTUALITÉS</a>
+            <a href="mes_projets.html" class="nav-text" data-en="PROJECTS" data-fr="PROJETS">PROJETS</a>
+            <a href="services.html" class="nav-text" data-en="SERVICES" data-fr="NOS SERVICES">NOS SERVICES</a>
+            <a href="casino.html" class="nav-text" data-en="CASINO" data-fr="CASINO">CASINO</a>
+        </nav>
+        <div class="language-selector" id="languageSelector">
+            <span class="lang-text">EN</span>
+        </div>
+        <div class="options-button" id="optionsButton">⚙️</div>
+        <div class="burger-menu" id="burgerMenu">
+            <span></span>
+            <span></span>
+        </div>
+        <nav class="mobile-menu" id="mobileMenu">
+            <a href="mon-premier-site.html" class="nav-text" data-en="HOME" data-fr="ACCUEIL">ACCUEIL</a>
+            <a href="News.html" class="nav-text" data-en="NEWS" data-fr="ACTUALITÉS">ACTUALITÉS</a>
+            <a href="mes_projets.html" class="nav-text" data-en="PROJECTS" data-fr="PROJETS">PROJETS</a>
+            <a href="services.html" class="nav-text" data-en="SERVICES" data-fr="NOS SERVICES">NOS SERVICES</a>
+            <a href="casino.html" class="nav-text" data-en="CASINO" data-fr="CASINO">CASINO</a>
+        </nav>
+    </header>
+
+    <main class="hero">
+        <div class="news-container">
+            <h1 style="text-align: center; margin-bottom: 30px;">ACTUALITÉS</h1>
+            
+            <div class="news-wrapper">
+                <div class="news-main">
+                    <div class="news-grid">
+                        <div class="news-card">
+                            <div class="news-date">19 Janvier 2026</div>
+                            <h2 class="news-title">Lancement du nouveau site</h2>
+                            <p class="news-description">Découvrez la nouvelle version de mon portfolio avec un design modernisé et des fonctionnalités enrichies pour explorer mes projets.</p>
+                            <a href="#" class="news-link">Lire Plus →</a>
+                        </div>
+
+                        <div class="news-card">
+                            <div class="news-date">15 Janvier 2026</div>
+                            <h2 class="news-title">Mise à jour Clash Royale</h2>
+                            <p class="news-description">Le site Clash Royale a été entièrement refondu avec de nouveaux guides de stratégie et une meilleure organisation du contenu.</p>
+                            <a href="#" class="news-link">Lire Plus →</a>
+                        </div>
+
+                        <div class="news-card">
+                            <div class="news-date">10 Janvier 2026</div>
+                            <h2 class="news-title">Sortie d'une nouvelle version du jeu</h2>
+                            <p class="news-description">Une nouvelle version du jeu avec des améliorations graphiques et de gameplay est maintenant disponible.</p>
+                            <a href="#" class="news-link">Lire Plus →</a>
+                        </div>
+
+                        <div class="news-card">
+                            <div class="news-date">5 Janvier 2026</div>
+                            <h2 class="news-title">Blog développement lancé</h2>
+                            <p class="news-description">Je partage maintenant mes retours d'expérience et mes astuces de développement sur ce nouveau blog.</p>
+                            <a href="#" class="news-link">Lire Plus →</a>
+                        </div>
+
+                        <div class="news-card">
+                            <div class="news-date">1 Janvier 2026</div>
+                            <h2 class="news-title">Bonne année 2026!</h2>
+                            <p class="news-description">Nouvelle année, nouveaux projets en vue! Je suis heureux de vous présenter mes nouveaux objectifs et envies créatives.</p>
+                            <a href="#" class="news-link">Lire Plus →</a>
+                        </div>
+
+                        <div class="news-card">
+                            <div class="news-date">20 Décembre 2025</div>
+                            <h2 class="news-title">Fin de l'année développement</h2>
+                            <p class="news-description">Retour sur les projets réalisés en 2025 et ce qui nous attend en 2026 pour le studio MHLGCY.</p>
+                            <a href="#" class="news-link">Lire Plus →</a>
+                        </div>
+
+                        <div class="news-card">
+                            <div class="news-date">18 Décembre 2025</div>
+                            <h2 class="news-title">Participations à des tournois</h2>
+                            <p class="news-description">Nos joueurs participent à plusieurs tournois de Clash Royale. Venez nous supporter et rejoindre la communauté!</p>
+                            <a href="#" class="news-link">Lire Plus →</a>
+                        </div>
+
+                        <div class="news-card">
+                            <div class="news-date">12 Décembre 2025</div>
+                            <h2 class="news-title">Nouveau skin en jeu</h2>
+                            <p class="news-description">Un nouveau skin exclusive a été ajouté au jeu. Débloquez-le en complétant les défis saisonniers!</p>
+                            <a href="#" class="news-link">Lire Plus →</a>
+                        </div>
+
+                        <div class="news-card">
+                            <div class="news-date">8 Décembre 2025</div>
+                            <h2 class="news-title">Stream spécial ce weekend</h2>
+                            <p class="news-description">Rejoignez-nous ce weekend pour un stream spécial avec des sessions de gameplay et des giveaways!</p>
+                            <a href="#" class="news-link">Lire Plus →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="news-sidebar">
+                    <div class="esports-card">
+                        <h2>TEAM E-SPORTS</h2>
+                        <p>Rejoignez notre communauté e-sports dynamique! Participez à des tournois, progressez ensemble et devenez légende.</p>
+                        
+                        <div class="esports-links">
+                            <a href="https://discord.gg" class="esports-link discord" target="_blank">
+                                📢 REJOINDRE DISCORD
+                            </a>
+                            <a href="https://youtube.com" class="esports-link youtube" target="_blank">
+                                ▶ STREAM YOUTUBE
+                            </a>
+                        </div>
+
+                        <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+                            <p style="font-size: 12px; color: rgba(255, 255, 255, 0.5);">Statut:</p>
+                            <p class="esports-live">🔴 EN DIRECT MAINTENANT</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="mon-premier-site.html">ACCUEIL</a>
+                <a href="mes_contacts.html">CONTACTS</a>
+                <a href="News.html">ACTUALITÉS</a>
+                <a href="mes_projets.html">PROJETS</a>
+            </div>
+            <div class="footer-legal">
+                <a href="#">MENTIONS LÉGALES</a> / 
+                <a href="#">CONDITIONS D'UTILISATION</a> / 
+                <a href="mes_contacts.html">CONTACT</a>
+            </div>
+        </div>
+        <div class="social-links">
+            <a href="https://www.instagram.com/mart1.94/">INSTAGRAM</a> / 
+            <a href="#">TWITTER</a> / 
+            <a href="#">TWITCH</a>
+        </div>
+        <div class="copyright">© 2026 TOUS DROITS RÉSERVÉS</div>
+    </footer>
+
+    <script>
+        const burgerMenu = document.getElementById('burgerMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        burgerMenu.addEventListener('click', function() {
+            mobileMenu.classList.toggle('active');
+        });
+
+        const menuLinks = mobileMenu.querySelectorAll('a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        document.addEventListener('click', function(event) {
+            if (!burgerMenu.contains(event.target) && !mobileMenu.contains(event.target)) {
+                mobileMenu.classList.remove('active');
+            }
+        });
+    </script>
+
+</body>
+</html>
